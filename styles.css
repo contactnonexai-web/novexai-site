@@ -71,3 +71,5 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 footer a{color:var(--cream)}
 .legal h2{font-size:24px;margin:28px 0 8px}
 .legal p{margin-bottom:8px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.dark .step b{color:var(--amber)}
