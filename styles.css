@@ -73,3 +73,8 @@ footer a{color:var(--cream)}
 .legal p{margin-bottom:8px}
 .g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .dark .step b{color:var(--amber)}
+
+.nogarantie{background:var(--amber);text-align:center;padding:80px 0}
+.nogarantie .kicker{color:var(--navy)}
+.nogarantie h2{font-size:clamp(30px,5vw,52px);color:var(--navy);max-width:900px;margin:12px auto 18px}
+.nogarantie .lead{color:var(--ink);max-width:720px;margin:0 auto;font-size:20px}
