@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Démo : devis dicté · Novex AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2F55;--amber:#F2B33D;--cream:#F7F1E3;--ink:#16202b;--muted:#5b6876;--line:#e3e0d6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:24px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--navy)}.logo span{color:var(--amber)}
+.tag{font-size:12px;font-weight:600;background:var(--navy);color:var(--cream);padding:5px 10px;border-radius:999px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:28px;line-height:1.15;color:var(--navy);margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fbfaf6;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--amber);border-color:var(--amber);background:#fff}
+textarea{min-height:150px;resize:vertical}
+.mic{display:flex;gap:10px;align-items:flex-start;background:#fff7e3;border:1px solid #f3d9a0;border-radius:12px;padding:12px;font-size:14px;color:#6b4a00}
+.mic svg{width:22px;height:22px;flex:none;stroke:#b07800;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:14px;padding:16px;background:var(--navy);color:var(--cream);cursor:pointer}
+button:disabled{opacity:.6}
+.ok{display:none;background:#e8f5e6;border:1px solid #bfe0ba;color:#1f5b1a;border-radius:14px;padding:16px;margin-top:16px}
+.ok b{display:block;margin-bottom:4px}
+.steps{margin-top:26px;display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.step b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-size:13px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:20px}
+@media (max-width:420px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo">Novex <span>AI</span></div><div class="tag">Démo</div></div>
+<h1>Votre devis, dicté en 30 secondes</h1>
+<p class="lead">Exemple avec « Plomberie Martin », un plombier fictif. Dictez les travaux comme vous les diriez à un collègue : l'IA prépare le devis et vous l'envoie à valider.</p>
+<form class="card" id="f">
+<div><label for="nom">Nom du client</label><input id="nom" name="nom" required placeholder="Mme Durand"></div>
+<div class="row">
+<div><label for="tel">Téléphone du client</label><input id="tel" name="telephone" type="tel" placeholder="06 ..."></div>
+<div><label for="mail">E-mail du client</label><input id="mail" name="email" type="email" required placeholder="client@exemple.fr"></div>
+</div>
+<div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg><span>Touchez la zone ci-dessous, puis le <b>micro</b> du clavier de votre téléphone, et parlez.</span></div>
+<div><label for="travaux">Travaux à chiffrer</label><textarea id="travaux" name="travaux" required placeholder="Ex. : WC bouché et chasse d'eau qui coule, il faut changer le mécanisme."></textarea></div>
+<button type="submit" id="b">Préparer le devis</button>
+</form>
+<div class="ok" id="ok"><b>C'est parti ✅</b>Le brouillon de devis arrive par e-mail dans moins d'une minute. Il suffira d'appuyer sur « Valider et envoyer au client ».</div>
+<div class="steps">
+<div class="step"><b>1</b><span>Vous dictez les travaux, sur le chantier ou dans le camion.</span></div>
+<div class="step"><b>2</b><span>L'IA rédige le devis avec votre grille de prix, et vous l'envoie par e-mail.</span></div>
+<div class="step"><b>3</b><span>Vous vérifiez, vous appuyez sur « Valider » : le client reçoit son devis.</span></div>
+</div>
+<p class="small">Démonstration Novex AI · novexai.fr · Les prix utilisés sont des exemples.</p>
+</div>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var b=document.getElementById('b'); b.disabled=true; b.textContent='Envoi en cours…';
+  var body=new URLSearchParams(new FormData(this));
+  fetch('https://hook.eu1.make.com/opb6dqqxrgh62njaxqxa7fbd91359f14',{method:'POST',mode:'no-cors',body:body})
+   .then(function(){document.getElementById('ok').style.display='block';b.textContent='Envoyé';this.reset&&0;})
+   .catch(function(){b.disabled=false;b.textContent='Réessayer';alert("L'envoi n'a pas fonctionné, vérifiez votre connexion.");});
+});
+</script>
+</body>
+</html>
