@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Démo : réponse automatique aux demandes · Novex AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2F55;--amber:#F2B33D;--cream:#F7F1E3;--ink:#16202b;--muted:#5b6876;--line:#e3e0d6;--red:#b4232a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:24px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--navy)}.logo span{color:var(--amber)}
+.tag{font-size:12px;font-weight:600;background:var(--navy);color:var(--cream);padding:5px 10px;border-radius:999px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:28px;line-height:1.15;color:var(--navy);margin-bottom:8px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:18px;color:var(--navy);margin:26px 0 10px}
+.lead{color:var(--muted);margin-bottom:18px}
+.site{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.site-head{background:#0f5c8c;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.site-head b{font-size:17px}.site-head span{font-size:12px;opacity:.85}
+form{padding:18px;display:grid;gap:12px}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfaf6;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--amber);border-color:var(--amber);background:#fff}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:14px;padding:16px;background:#0f5c8c;color:#fff;cursor:pointer}
+button:disabled{opacity:.6}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.idea{font-size:13px;font-weight:600;background:#fff7e3;border:1px solid #f3d9a0;color:#6b4a00;border-radius:999px;padding:7px 12px;cursor:pointer}
+.wait{display:none;text-align:center;color:var(--muted);padding:18px;font-size:15px}
+.result{display:none;gap:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:10px}
+.mail p{margin-bottom:8px;font-size:15px}
+.pill{display:inline-block;font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px;background:#eef1f7;color:var(--navy)}
+.pill.urgent{background:#fdeaea;color:var(--red)}
+.cat{font-family:'Space Grotesk',sans-serif;font-size:19px;color:var(--navy);margin:10px 0 4px}
+.kv{font-size:14px;margin-top:8px}.kv b{color:var(--muted);font-weight:600}
+.next{display:block;text-align:center;margin-top:12px;font-weight:700;color:var(--navy);background:var(--amber);border-radius:14px;padding:14px;text-decoration:none}
+.again{background:transparent;color:var(--navy);border:1px solid var(--navy);font-size:15px;padding:12px}
+.err{display:none;background:#fdeaea;border:1px solid #f1c2c2;color:#7a1d1d;border-radius:14px;padding:14px;margin-top:12px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.step b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-size:13px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+@media (max-width:420px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo">Novex <span>AI</span></div><div class="tag">Démo</div></div>
+<h1>Chaque demande reçoit une réponse en 1 minute</h1>
+<p class="lead">Voici le formulaire de contact du site de « Plomberie Martin », un plombier fictif. Mettez-vous à la place d'un client : le client reçoit tout de suite une réponse, et l'artisan un résumé prêt à traiter.</p>
+
+<div id="formzone">
+<div class="site">
+<div class="site-head"><b>Plomberie Martin</b><span>Lyon et alentours</span></div>
+<form id="f">
+<div class="row">
+<div><label for="nom">Votre nom</label><input id="nom" name="nom" required placeholder="Mme Petit"></div>
+<div><label for="tel">Téléphone</label><input id="tel" name="telephone" type="tel" required placeholder="06 ..."></div>
+</div>
+<div class="row">
+<div><label for="mail">E-mail (pour recevoir la réponse)</label><input id="mail" name="email" type="email" required placeholder="vous@exemple.fr"></div>
+<div><label for="adr">Ville ou adresse</label><input id="adr" name="adresse" placeholder="Villeurbanne"></div>
+</div>
+<div><label for="msg">Votre demande</label><textarea id="msg" name="message" required placeholder="Décrivez votre problème…"></textarea></div>
+<div class="ideas" aria-label="Exemples">
+<span class="idea" data-t="Bonjour, de l'eau coule sous mon chauffe-eau depuis ce matin et ça commence à inonder la buanderie.">Exemple urgent</span>
+<span class="idea" data-t="Bonjour, je voudrais refaire ma salle de bain : remplacer la baignoire par une douche à l'italienne. Pouvez-vous me faire un devis ?">Exemple devis</span>
+</div>
+<button type="submit" id="b">Envoyer ma demande</button>
+</form>
+</div>
+<div class="err" id="err">L'envoi n'a pas fonctionné. Vérifiez la connexion et réessayez.</div>
+</div>
+
+<div class="wait" id="wait">L'assistant lit la demande et prépare la réponse…</div>
+
+<div class="result" id="result">
+<div class="box"><h3>Ce que reçoit le client, tout de suite</h3><div class="mail" id="rclient"></div></div>
+<div class="box"><h3>Ce que reçoit l'artisan</h3>
+<span class="pill" id="rurg"></span>
+<div class="cat" id="rcat"></div>
+<div id="rres"></div>
+<div class="kv"><b>À demander :</b> <span id="rmiss"></span></div>
+<a class="next" id="rdevis" href="demo-devis">Préparer le devis de ce client →</a>
+</div>
+<button class="again" id="again" type="button">Essayer une autre demande</button>
+</div>
+
+<h2>Comment ça marche en vrai</h2>
+<div class="steps">
+<div class="step"><b>1</b><span>Un client remplit le formulaire du site, le soir ou pendant que l'artisan est sur un chantier.</span></div>
+<div class="step"><b>2</b><span>L'IA comprend la demande, repère les urgences et répond au client en moins d'une minute.</span></div>
+<div class="step"><b>3</b><span>L'artisan reçoit un résumé clair, avec un bouton pour appeler et un autre pour préparer le devis.</span></div>
+</div>
+<p class="small">Démonstration Novex AI · novexai.fr · L'IA ne donne jamais de prix ni d'horaire à la place de l'artisan.</p>
+</div>
+<script>
+var HOOK='https://hook.eu1.make.com/opb6dqqxrgh62njaxqxa7fbd91359f14';
+var $=function(id){return document.getElementById(id)};
+function safeHtml(h){
+  var d=document.createElement('div');d.innerHTML=String(h||'');
+  d.querySelectorAll('*').forEach(function(el){if(['P','BR','B','STRONG','EM','I'].indexOf(el.tagName)<0){el.replaceWith(document.createTextNode(el.textContent))}else{while(el.attributes.length)el.removeAttribute(el.attributes[0].name)}});
+  return d.innerHTML;
+}
+document.querySelectorAll('.idea').forEach(function(x){x.addEventListener('click',function(){$('msg').value=x.getAttribute('data-t');$('msg').focus()})});
+try{var saved=localStorage.getItem('novex_demo_email');if(saved)$('mail').value=saved}catch(e){}
+
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var b=$('b');b.disabled=true;b.textContent='Envoi…';$('err').style.display='none';
+  var data=Object.fromEntries(new FormData(this));data.action='contact';
+  try{localStorage.setItem('novex_demo_email',data.email)}catch(e){}
+  $('formzone').style.display='none';$('wait').style.display='block';
+  fetch(HOOK,{method:'POST',body:new URLSearchParams(data)})
+   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+   .then(function(a){
+     $('rclient').innerHTML=safeHtml(a.reponse_client);
+     var urgent=a.urgence==='urgent';
+     $('rurg').textContent=urgent?'URGENT : à rappeler dans l\'heure':'À rappeler sous 24 h';
+     $('rurg').className='pill'+(urgent?' urgent':'');
+     $('rcat').textContent=(a.categorie||'Demande')+' · '+data.nom;
+     $('rres').textContent=a.resume||'';
+     $('rmiss').textContent=a.infos_manquantes||'rien, la demande est complète';
+     $('rdevis').href='demo-devis?'+new URLSearchParams({nom:data.nom,email:data.email,telephone:data.telephone,travaux:data.message}).toString();
+     $('wait').style.display='none';$('result').style.display='grid';
+     window.scrollTo({top:$('result').offsetTop-20,behavior:'smooth'});
+   })
+   .catch(function(){$('wait').style.display='none';$('formzone').style.display='block';$('err').style.display='block'})
+   .then(function(){b.disabled=false;b.textContent='Envoyer ma demande'});
+});
+$('again').addEventListener('click',function(){$('result').style.display='none';$('msg').value='';$('formzone').style.display='block';$('msg').focus()});
+</script>
+</body>
+</html>
