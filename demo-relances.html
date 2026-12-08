@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Démo : relances automatiques · Novex AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2F55;--amber:#F2B33D;--cream:#F7F1E3;--ink:#16202b;--muted:#5b6876;--line:#e3e0d6;--green:#1f7a3a;--red:#b4232a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:24px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--navy)}.logo span{color:var(--amber)}
+.tag{font-size:12px;font-weight:600;background:var(--navy);color:var(--cream);padding:5px 10px;border-radius:999px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:28px;line-height:1.15;color:var(--navy);margin-bottom:8px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:18px;color:var(--navy);margin:26px 0 10px}
+.lead{color:var(--muted);margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+input,select{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfaf6;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--amber);border-color:var(--amber);background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:14px;padding:14px;background:var(--navy);color:var(--cream);cursor:pointer}
+button:disabled{opacity:.55}
+.big{font-size:18px;padding:18px;background:var(--amber);color:var(--navy);width:100%;box-shadow:0 6px 18px rgba(242,179,61,.35)}
+.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy);font-size:14px;padding:10px 12px}
+.hint{font-size:13px;color:var(--muted)}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px}
+.item.done{opacity:.6}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:#eef1f7;color:var(--navy)}
+.badge.f{background:#fdf0d6;color:#7a5200}
+.nom{font-weight:700}
+.meta{font-size:13px;color:var(--muted)}
+.amount{font-weight:700;color:var(--navy);white-space:nowrap}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dots{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;background:#e3e0d6}.dot.on{background:var(--amber)}.dot.last{background:var(--red)}
+.state{font-size:13px;font-weight:600}
+.state.ok{color:var(--green)}.state.warn{color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:20px;font-size:14px}
+.msg{display:none;border-radius:14px;padding:14px 16px;font-size:15px}
+.msg.show{display:block}
+.msg.good{background:#e8f5e6;border:1px solid #bfe0ba;color:#1f5b1a}
+.msg.bad{background:#fdeaea;border:1px solid #f1c2c2;color:#7a1d1d}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+summary{font-weight:700;color:var(--navy);cursor:pointer}
+details form{display:grid;gap:12px;margin-top:14px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.step b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;font-size:13px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+@media (max-width:420px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo">Novex <span>AI</span></div><div class="tag">Démo</div></div>
+<h1>Les relances partent toutes seules</h1>
+<p class="lead">Exemple avec « Plomberie Martin », un plombier fictif. Les devis non signés et les factures impayées sont relancés automatiquement, avec le bon ton, sans que l'artisan y pense.</p>
+
+<div class="card">
+<div><label for="email">Votre e-mail (vous recevrez les relances comme si vous étiez le client)</label><input id="email" type="email" placeholder="vous@exemple.fr" autocomplete="email"></div>
+<button class="ghost" id="reset" type="button">Repartir de l'exemple de départ</button>
+<p class="hint">Remet 3 dossiers en attente : un devis et deux factures en retard.</p>
+</div>
+
+<h2>En attente chez Plomberie Martin</h2>
+<div class="list" id="list"><div class="empty">Chargement…</div></div>
+
+<div style="margin-top:16px;display:grid;gap:12px">
+<button class="big" id="go" type="button">Lancer les relances maintenant</button>
+<div class="msg" id="msg"></div>
+</div>
+
+<h2>Ajouter un dossier</h2>
+<details>
+<summary>Ajouter un devis ou une facture</summary>
+<form id="add">
+<div class="row">
+<div><label for="type">Type</label><select id="type" name="type"><option value="facture">Facture impayée</option><option value="devis">Devis non signé</option></select></div>
+<div><label for="jours">En retard depuis</label><select id="jours" name="jours"><option value="3">3 jours</option><option value="7" selected>7 jours</option><option value="15">15 jours</option><option value="30">30 jours</option></select></div>
+</div>
+<div><label for="nom">Nom du client</label><input id="nom" name="nom" required placeholder="M. Bernard"></div>
+<div class="row">
+<div><label for="objet">Travaux</label><input id="objet" name="objet" required placeholder="Changement de mitigeur"></div>
+<div><label for="montant">Montant TTC (€)</label><input id="montant" name="montant" inputmode="decimal" required placeholder="250"></div>
+</div>
+<button type="submit" id="addb">Ajouter</button>
+</form>
+</details>
+
+<h2>Comment ça marche en vrai</h2>
+<div class="steps">
+<div class="step"><b>1</b><span>Chaque matin à 9 h, l'assistant regarde les devis non signés et les factures non payées.</span></div>
+<div class="step"><b>2</b><span>Il envoie la bonne relance : un petit rappel poli, puis un rappel plus ferme, puis un dernier rappel.</span></div>
+<div class="step"><b>3</b><span>L'artisan reçoit un récap. Un client a payé ? Un appui sur « Marquer comme payé » et il n'est plus relancé.</span></div>
+</div>
+<p class="small">Démonstration Novex AI · novexai.fr · Ici, le bouton remplace l'attente de 9 h pour voir le résultat tout de suite.</p>
+</div>
+<script>
+var HOOK='https://hook.eu1.make.com/opb6dqqxrgh62njaxqxa7fbd91359f14';
+var $=function(id){return document.getElementById(id)};
+var emailIn=$('email');
+try{emailIn.value=localStorage.getItem('novex_demo_email')||''}catch(e){}
+emailIn.addEventListener('change',function(){try{localStorage.setItem('novex_demo_email',emailIn.value.trim())}catch(e){}});
+
+function post(data){
+  return fetch(HOOK,{method:'POST',body:new URLSearchParams(data)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()});
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function euros(n){if(n===null||n===''||isNaN(Number(n)))return '';return Number(n).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+function daysSince(d){if(!d)return null;return Math.max(0,Math.round((Date.now()-new Date(d).getTime())/86400000))}
+function showMsg(text,good){var m=$('msg');m.textContent=text;m.className='msg show '+(good?'good':'bad')}
+
+function render(rows){
+  rows=(rows||[]).filter(function(r){return r&&r.key&&(r.statut==='envoyé'||r.statut==='réglé')});
+  var list=$('list');
+  if(!rows.length){list.innerHTML='<div class="empty">Aucun dossier en attente. Appuyez sur « Repartir de l\'exemple de départ ».</div>';return}
+  list.innerHTML=rows.map(function(r){
+    var fact=r.type==='facture', n=Number(r.relances)||0, done=r.statut==='réglé', j=daysSince(r.date);
+    var dots='';for(var i=1;i<=3;i++){dots+='<span class="dot'+(i<=n?(i===3?' last':' on'):'')+'"></span>'}
+    var when=j===null?'':(fact?'Échue depuis '+j+' j':'Envoyé il y a '+j+' j');
+    var state=done?'<span class="state ok">'+(fact?'Payée ✓':'Signé ✓')+'</span>'
+      :(n>=3?'<span class="state warn">À appeler</span>'
+      :'<button class="ghost" data-k="'+esc(r.key)+'">Marquer comme '+(fact?'payée':'signé')+'</button>');
+    return '<div class="item'+(done?' done':'')+'"><div class="head"><span class="badge'+(fact?' f':'')+'">'+(fact?'Facture':'Devis')+' '+esc(r.numero||'')+'</span><span class="amount">'+euros(r.montant)+'</span></div>'
+      +'<div class="nom">'+esc(r.nom)+'</div><div class="meta">'+esc(r.objet)+(when?' · '+when:'')+'</div>'
+      +'<div class="foot"><span class="dots">'+dots+'&nbsp;'+n+'/3 relance'+(n>1?'s':'')+'</span>'+state+'</div></div>';
+  }).join('');
+}
+function load(){
+  return post({action:'liste'}).then(function(t){var rows=[];try{rows=JSON.parse(t)}catch(e){}render(rows);return rows})
+   .catch(function(){$('list').innerHTML='<div class="empty">Impossible de charger la liste. Vérifiez votre connexion.</div>'});
+}
+function needEmail(){var v=emailIn.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){emailIn.focus();showMsg('Indiquez d\'abord votre e-mail en haut de la page.',false);return null}try{localStorage.setItem('novex_demo_email',v)}catch(e){}return v}
+
+$('reset').addEventListener('click',function(){
+  var e=needEmail();if(!e)return;var b=this;b.disabled=true;
+  post({action:'reset',email:e}).then(load).then(function(){showMsg('Exemple remis à zéro : 3 dossiers en attente.',true)})
+   .catch(function(){showMsg('La remise à zéro n\'a pas fonctionné, réessayez.',false)}).then(function(){b.disabled=false});
+});
+
+$('go').addEventListener('click',function(){
+  var b=this;b.disabled=true;b.textContent='Relances en cours…';
+  var before={};
+  load().then(function(rows){(rows||[]).forEach(function(r){before[r.key]=Number(r.relances)||0});return post({action:'lancer'})})
+   .then(load).then(function(rows){
+     var sent=(rows||[]).filter(function(r){return r.key&&(Number(r.relances)||0)>(before[r.key]||0)}).length;
+     if(sent)showMsg(sent+' relance'+(sent>1?'s envoyées':' envoyée')+' ✉️ Regardez votre boîte mail : vous êtes le client. L\'artisan, lui, reçoit un récap.',true);
+     else showMsg('Rien à relancer : tout est payé, signé, ou déjà relancé 3 fois.',true);
+   }).catch(function(){showMsg('Les relances n\'ont pas pu partir, réessayez.',false)})
+   .then(function(){b.disabled=false;b.textContent='Lancer les relances maintenant'});
+});
+
+$('list').addEventListener('click',function(ev){
+  var b=ev.target.closest('button[data-k]');if(!b)return;b.disabled=true;b.textContent='…';
+  fetch(HOOK+'?action=regler&id='+encodeURIComponent(b.getAttribute('data-k'))).then(load)
+   .catch(function(){b.disabled=false;showMsg('Ça n\'a pas marché, réessayez.',false)});
+});
+
+$('add').addEventListener('submit',function(ev){
+  ev.preventDefault();var e=needEmail();if(!e)return;var b=$('addb');b.disabled=true;
+  var d=Object.fromEntries(new FormData(this));d.action='ajouter';d.email=e;
+  post(d).then(load).then(function(){$('add').reset();showMsg('Dossier ajouté. Appuyez sur « Lancer les relances » pour le relancer.',true)})
+   .catch(function(){showMsg('L\'ajout n\'a pas fonctionné, réessayez.',false)}).then(function(){b.disabled=false});
+});
+load();
+</script>
+</body>
+</html>
