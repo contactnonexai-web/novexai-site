@@ -25,6 +25,7 @@ input:focus,textarea:focus{outline:2px solid var(--amber);border-color:var(--amb
 textarea{min-height:150px;resize:vertical}
 .mic{display:flex;gap:10px;align-items:flex-start;background:#fff7e3;border:1px solid #f3d9a0;border-radius:12px;padding:12px;font-size:14px;color:#6b4a00}
 .mic svg{width:22px;height:22px;flex:none;stroke:#b07800;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.metiers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metiers label{margin:0;display:block;text-align:center;border:1px solid var(--line);border-radius:12px;padding:11px 6px;background:#fbfaf6;color:var(--ink);font-size:15px;cursor:pointer}.metiers input{position:absolute;opacity:0;width:1px;height:1px}.metiers input:checked+label{background:var(--navy);color:var(--cream);border-color:var(--navy)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:14px;padding:16px;background:var(--navy);color:var(--cream);cursor:pointer}
 button:disabled{opacity:.6}
@@ -41,8 +42,14 @@ button:disabled{opacity:.6}
 <div class="wrap">
 <div class="top"><a class="logo" href="/" style="text-decoration:none">Novex <span>AI</span></a><div class="tag">Démo</div></div>
 <h1>Votre devis, dicté en 30 secondes</h1>
-<p class="lead">Exemple avec « Plomberie Martin », un plombier fictif. Dictez les travaux comme vous les diriez à un collègue : l'IA prépare le devis et vous l'envoie à valider.</p>
+<p class="lead">Choisissez un métier, puis dictez les travaux comme vous les diriez à un collègue : l'IA prépare le devis et vous l'envoie à valider.</p>
 <form class="card" id="f">
+<div><label>Votre métier</label><div class="metiers">
+<input type="radio" name="metier" id="m1" value="plombier" checked><label for="m1">🔧 Plombier</label>
+<input type="radio" name="metier" id="m2" value="electricien"><label for="m2">⚡ Électricien</label>
+<input type="radio" name="metier" id="m3" value="peintre"><label for="m3">🎨 Peintre</label>
+<input type="radio" name="metier" id="m4" value="couvreur"><label for="m4">🏠 Couvreur</label>
+</div><p id="entr" style="font-size:13px;color:var(--muted);margin-top:6px">Artisan fictif : Plomberie Martin</p></div>
 <div><label for="nom">Nom du client</label><input id="nom" name="nom" required placeholder="Mme Durand"></div>
 <div class="row">
 <div><label for="tel">Téléphone du client</label><input id="tel" name="telephone" type="tel" placeholder="06 ..."></div>
@@ -64,7 +71,7 @@ button:disabled{opacity:.6}
 <a href="/#contact" style="display:inline-block;background:#F2B33D;color:#1B2F55;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:12px">Réserver un échange gratuit</a>
 <p style="margin-top:12px;font-size:14px"><a href="/#demos" style="color:#F7F1E3">← Voir les autres démos</a></p>
 </div>
-<p class="small">Démonstration Novex AI · novexai.fr · Les prix utilisés sont des exemples.</p>
+<p class="small">Démonstration Novex AI · novexai.fr · Artisans fictifs, les prix utilisés sont des exemples.</p>
 </div>
 <script>
 (function(){var q=new URLSearchParams(location.search);[['nom','nom'],['telephone','tel'],['email','mail'],['travaux','travaux']].forEach(function(p){var v=q.get(p[0]);if(v)document.getElementById(p[1]).value=v})})();
@@ -86,6 +93,16 @@ button:disabled{opacity:.6}
     rec.onend=stop;
     try{rec.start();on=true;lbl.textContent='Je vous écoute… appuyez pour arrêter';btn.style.background='#E8674A';msg.textContent='Parlez normalement, le texte s\'écrit tout seul.';}catch(err){stop();}
   });
+})();
+(function(){
+  var ex={plombier:['Plomberie Martin',"Ex. : WC bouché et chasse d'eau qui coule, il faut changer le mécanisme."],
+  electricien:['Élec Moreau',"Ex. : rajouter deux prises dans la chambre et changer l'interrupteur du couloir."],
+  peintre:['Peinture Bernard',"Ex. : refaire le salon, murs et plafond, environ 20 m² au sol, enlever le vieux papier peint."],
+  couvreur:['Toitures Garnier',"Ex. : fuite au-dessus de la chambre, trois tuiles cassées, et démoussage du toit, 80 m²."]};
+  var ta=document.getElementById('travaux'),en=document.getElementById('entr');
+  function up(){var v=document.querySelector('input[name=metier]:checked').value;en.textContent='Artisan fictif : '+ex[v][0];ta.placeholder=ex[v][1];}
+  var m=new URLSearchParams(location.search).get('metier');if(m&&ex[m])document.querySelector('input[value='+m+']').checked=true;
+  document.querySelectorAll('input[name=metier]').forEach(function(r){r.addEventListener('change',up)});up();
 })();
 document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault();
