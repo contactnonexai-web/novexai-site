@@ -41,6 +41,8 @@ section{padding:72px 0}
 .card h3{font-size:21px}
 .card p{color:var(--muted)}
 .dark .card p{color:#D5DCEA}
+.dark .card ul{color:#D5DCEA}
+.dark .card .more{color:var(--amber)}
 .price{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700}
 .price small{font-size:15px;font-weight:500;color:var(--muted)}
 .card ul{margin:4px 0 0;padding-left:18px;color:var(--muted)}
