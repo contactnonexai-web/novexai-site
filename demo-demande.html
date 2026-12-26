@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Moreau Électricité (démonstration Novex AI)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161614);--ink:light-dark(#161614,#f6f4ec);--sun:#ffd21f;--soft:light-dark(#f3f1ea,#24231f);--line:light-dark(#8b887d,#77746a);--red:light-dark(#b3261e,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.w{max-width:620px;margin:auto;padding:0 18px}
+h1{font-size:clamp(34px,9vw,50px);line-height:1.05;font-weight:800;margin:0 0 10px}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 12px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.note{background:#161614;color:#fff;font-size:14px;padding:9px 0}
+.note p{margin:0}
+header{background:var(--sun);color:#161614;padding:26px 0 30px}
+.who{display:flex;align-items:center;gap:12px;font-weight:600;margin-bottom:22px}
+.who svg{width:46px;flex:none}
+.who span{font-weight:400;display:block;font-size:15px}
+</style>
+<div class="note"><div class="w"><p>Page de démonstration Novex AI : Moreau Électricité est un artisan inventé. Pour une vraie urgence, appelez un professionnel.</p></div></div>
+<header><div class="w">
+<div class="who"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#161614"/><path d="M26 7 12 26h9l-2 13 15-20h-9z" fill="#ffd21f"/></svg><div>Moreau Électricité<span>Lyon, Villeurbanne et Bron</span></div></div>
+<h1>Expliquez-moi votre besoin</h1>
+<p style="margin:0">Vous recevez une confirmation tout de suite. Je vous rappelle ensuite.</p>
+</div></header>
+
+<style>
+form{padding:28px 0 36px;display:grid;gap:20px}
+fieldset{border:0;padding:0;margin:0}
+legend,label.f{font-weight:600;display:block;margin-bottom:7px;padding:0}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:54px;padding:8px 14px;border:2px solid var(--line);border-radius:8px;line-height:1.25}
+.chips input:checked+span{background:var(--sun);border-color:#161614;color:#161614;font-weight:600}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;color:inherit;background:var(--soft);border:2px solid var(--line);border-radius:8px;padding:12px;min-height:50px}
+textarea{min-height:104px;resize:vertical}
+:focus-visible,.chips input:focus-visible+span{outline:3px solid #2a6df4;outline-offset:2px}
+.urg{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}
+.urg input{width:26px;height:26px;flex:none;accent-color:#161614}
+.dang{margin:0;color:var(--red);font-weight:600}
+button{font:600 18px Archivo,Arial,sans-serif;min-height:56px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer;padding:0 20px}
+.small{font-size:14px;margin:0}
+</style>
+<main class="w">
+<form id="form">
+<fieldset><legend>De quoi s'agit-il ?</legend><div class="chips">
+<label><input type="radio" name="b" id="b1" value="Panne" required><span>Une panne</span></label>
+<label><input type="radio" name="b" id="b2" value="Installation"><span>Une installation</span></label>
+<label><input type="radio" name="b" id="b3" value="Mise aux normes"><span>Une mise aux normes</span></label>
+<label><input type="radio" name="b" id="b4" value="Autre demande"><span>Autre chose</span></label>
+</div></fieldset>
+<div><label class="f" for="msg">Expliquez en quelques mots</label><textarea id="msg" required placeholder="Exemple : plus de courant dans la cuisine depuis hier"></textarea></div>
+<label class="urg" for="urg"><input type="checkbox" id="urg">C'est urgent</label>
+<p class="dang" id="dang" hidden>Odeur de brûlé, étincelles ou fumée ? Coupez le disjoncteur général si vous pouvez le faire sans danger, éloignez-vous et appelez le 18 ou le 112.</p>
+<div><label class="f" for="nom">Votre nom</label><input type="text" id="nom" autocomplete="name" required></div>
+<div><label class="f" for="tel">Votre téléphone</label><input type="tel" id="tel" autocomplete="tel" required></div>
+<div><label class="f" for="mail">Votre e-mail, pour la confirmation</label><input type="email" id="mail" autocomplete="email" required></div>
+<div><label class="f" for="ville">Votre ville</label><input type="text" id="ville" autocomplete="address-level2" required></div>
+<p id="err" role="alert" hidden></p>
+<button type="submit" id="go">Envoyer ma demande</button>
+<p class="small">Vos coordonnées servent seulement à répondre à votre demande. <a href="/mentions-legales" style="color:inherit">Mentions légales</a></p>
+</form>
+
+<style>
+#res{padding:32px 0 44px}
+#err{color:var(--red);font-weight:600;margin:0}
+button:disabled{opacity:.6;cursor:default}
+</style>
+<section id="res" hidden tabindex="-1">
+<h2>Votre demande est bien partie</h2>
+<p>Une confirmation arrive par e-mail à <b id="to"></b>. Pensez à regarder dans les spams.</p>
+<p>Nous vous rappelons au <b id="tt"></b>.</p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),f=$('form'),res=$('res');
+const dang=()=>{$('dang').hidden=!$('urg').checked};
+$('urg').addEventListener('change',dang);
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=i=>$(i).value.trim(),go=$('go'),err=$('err');
+ err.hidden=true;go.disabled=true;go.textContent='Envoi en cours…';
+ fetch('https://hook.eu1.make.com/eiyxxuoedo2g2skb1sf0f4synvmjx3fa',{method:'POST',body:new URLSearchParams({
+  nom:v('nom'),telephone:v('tel'),email:v('mail'),ville:v('ville'),message:v('msg'),
+  besoin:f.querySelector('[name=b]:checked').value,urgence:$('urg').checked?'oui':'non'})})
+ .then(r=>r.json()).then(d=>{if(!d.ok)throw 0;
+  $('to').textContent=v('mail');$('tt').textContent=v('tel');
+  f.hidden=true;res.hidden=false;res.focus();scrollTo(0,0)})
+ .catch(()=>{err.textContent="Votre demande n'est pas partie. Réessayez dans un moment.";err.hidden=false;
+  go.disabled=false;go.textContent='Envoyer ma demande'});
+});
+}
+</script>
+</body>
+</html>
