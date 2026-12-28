@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:Tighrine;Fares;;;
+FN;CHARSET=UTF-8:Fares Tighrine
+ORG;CHARSET=UTF-8:Novex AI
+TITLE;CHARSET=UTF-8:Devis et relances pour artisans
+TEL;TYPE=CELL,VOICE:+33783004725
+EMAIL;TYPE=INTERNET,WORK:contact.nonexai@gmail.com
+URL:https://novexai.fr
+ADR;TYPE=WORK;CHARSET=UTF-8:;;;Lyon;;;France
+END:VCARD
